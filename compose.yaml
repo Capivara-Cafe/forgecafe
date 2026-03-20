@@ -1,0 +1,22 @@
+networks:
+  forgejo:
+    external: false
+
+services:
+  server:
+    build: .
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - FORGEJO____APP_NAME=ForgeCafe
+      - FORGEJO__repository__ENABLE_PUSH_CREATE_USER=true
+    restart: always
+    networks:
+      - forgejo
+    volumes:
+      - ./forgejo:/data
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "3000:3000"
+      - "222:22"
